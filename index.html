@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC College of Technology</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .hero-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 33, 113, 0.7), rgba(0, 0, 0, 0.5));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-white);
+        }
+        .hero-content h1 {
+            color: var(--text-white);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideUp 0.8s ease forwards;
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: slideUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .hero-btn-group {
+            animation: slideUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+        .hero-btn-group .btn {
+            margin: 0 0.5rem;
+        }
+
+        /* Hero Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            gap: 10px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .dot.active {
+            background-color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Features/Highlights */
+        .features {
+            background-color: var(--bg-white);
+            transform: translateY(-50px);
+            position: relative;
+            z-index: 30;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 3rem;
+            margin-top: -50px; /* pull up over hero */
+        }
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all var(--transition-normal);
+            background-color: var(--bg-main);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--primary-color);
+            color: var(--text-white);
+        }
+        .feature-card:hover h3, .feature-card:hover p {
+            color: var(--text-white);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transition: color var(--transition-normal);
+        }
+        .feature-card p {
+            color: var(--text-light);
+            transition: color var(--transition-normal);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Welcome Section */
+        .welcome-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .welcome-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .welcome-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        .welcome-img {
+            position: relative;
+        }
+        .welcome-img img {
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+        }
+        .welcome-img::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 4px solid var(--secondary-color);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        /* Stats */
+        .stats {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        .stat-item p {
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 992px) {
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 2rem;
+                transform: translateY(0);
+                margin-top: 2rem;
+            }
+            .welcome-content {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1.25rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> info@abccollege.edu</a>
+                <a href="#"><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</a>
+            </div>
+            <div>
+                <span>Admissions Open for 2026!</span>
+                <span class="top-bar-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>ABC College</h1>
+                        <span>of Technology</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="courses.html" class="nav-link">Courses <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="courses.html#engineering">Engineering</a></li>
+                            <li><a href="courses.html#computer-science">Computer Science</a></li>
+                            <li><a href="courses.html#business">Business & Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slides will use placeholders since we don't have images -->
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <h1>Empowering Future Leaders</h1>
+            <p>Discover excellence in education, research, and innovation.</p>
+            <div class="hero-btn-group">
+                <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+                <a href="courses.html" class="btn btn-outline" style="border-color: white; color: white;">Explore Courses</a>
+            </div>
+        </div>
+        
+        <div class="slider-controls">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- Highlights/Features -->
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <i class="fa-solid fa-book-open feature-icon"></i>
+                <h3>Top-tier Courses</h3>
+                <p>Industry-aligned curriculum designed to make you career-ready from day one.</p>
+                <a href="courses.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Learn More</a>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-briefcase feature-icon"></i>
+                <h3>100% Placements</h3>
+                <p>Strong tie-ups with global tech giants ensuring excellent career opportunities.</p>
+                <a href="about.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Our Record</a>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-trophy feature-icon"></i>
+                <h3>Achievements</h3>
+                <p>Award-winning faculty and nationally recognized student projects.</p>
+                <a href="gallery.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">View Gallery</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="py-16">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="welcome-img">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Campus Life">
+                </div>
+                <div class="welcome-text">
+                    <h2 class="section-title">Welcome to ABC College</h2>
+                    <p>Founded in 1995, ABC College of Technology has been at the forefront of technological education for over two decades. We believe in providing a holistic learning environment that combines rigorous academics with practical, hands-on experience.</p>
+                    <p>Our state-of-the-art labs, comprehensive library, and vibrant campus life create the perfect ecosystem for budding engineers and technocrats to thrive and innovate.</p>
+                    <ul class="mt-2 mb-4" style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-primary" style="color: var(--primary-color); margin-right: 10px;"></i> Modern Infrastructure</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-primary" style="color: var(--primary-color); margin-right: 10px;"></i> Experienced Faculty</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-primary" style="color: var(--primary-color); margin-right: 10px;"></i> Global Alumni Network</li>
+                    </ul>
+                    <a href="about.html" class="btn btn-primary">Read Our Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats py-16">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Programs Offered</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10k+</h3>
+                    <p>Alumni Worldwide</p>
+                </div>
+                <div class="stat-item">
+                    <h3>200+</h3>
+                    <p>Recruiting Partners</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-area" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-graduation-cap logo-icon" style="color: var(--text-white);"></i>
+                        <div class="logo-text">
+                            <h1 style="color: var(--text-white);">ABC College</h1>
+                            <span style="color: #cbd5e1;">of Technology</span>
+                        </div>
+                    </div>
+                    <p>Empowering the next generation of engineers, leaders, and innovators through world-class education and research opportunities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Campus Map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 University Avenue,<br>Tech City, TC 10010</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (555) 123-4567<br>+1 (555) 987-6543</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@abccollege.edu<br>admissions@abccollege.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC College of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Slider Script -->
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hero Slider Logic
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+            const slideInterval = 5000; // 5 seconds
+            
+            function goToSlide(index) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                
+                currentSlide = index;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            function nextSlide() {
+                let next = (currentSlide + 1) % slides.length;
+                goToSlide(next);
+            }
+            
+            let sliderTimer = setInterval(nextSlide, slideInterval);
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    clearInterval(sliderTimer);
+                    goToSlide(parseInt(dot.getAttribute('data-index')));
+                    sliderTimer = setInterval(nextSlide, slideInterval);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

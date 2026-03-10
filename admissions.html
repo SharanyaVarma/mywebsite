@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | ABC College of Technology</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0, 33, 113, 0.8), rgba(0, 33, 113, 0.8)), url('https://images.unsplash.com/photo-1543269664-56d569ef88be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-white);
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header h1 {
+            color: var(--text-white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Layout Grid */
+        .admissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        /* Process & Requirements */
+        .process-steps {
+            margin-bottom: 3rem;
+        }
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .step::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 50px;
+            bottom: -30px;
+            width: 2px;
+            background-color: var(--border-color);
+            z-index: -1;
+        }
+        .step:last-child::after {
+            display: none;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: var(--text-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+        }
+        .step-content h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .step-content p {
+            color: var(--text-light);
+        }
+
+        .requirements-box {
+            background-color: var(--bg-main);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .requirements-box ul {
+            list-style: none;
+        }
+        .requirements-box li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .requirements-box li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        /* Application Form */
+        .apply-wrapper {
+            background-color: var(--bg-white);
+            padding: 3rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--primary-color);
+        }
+        .apply-wrapper h3 {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+            background-color: var(--bg-main);
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--bg-white);
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #ef4444;
+        }
+        .form-group.error .error-message {
+            display: block;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .admissions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .apply-wrapper {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> info@abccollege.edu</a>
+                <a href="#"><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</a>
+            </div>
+            <div>
+                <span>Admissions Open for 2026!</span>
+                <span class="top-bar-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>ABC College</h1>
+                        <span>of Technology</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="courses.html" class="nav-link">Courses <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="courses.html#engineering">Engineering</a></li>
+                            <li><a href="courses.html#computer-science">Computer Science</a></li>
+                            <li><a href="courses.html#business">Business & Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Admissions</h1>
+            <p>Take the first step towards a bright future. Apply now for the upcoming academic session.</p>
+        </div>
+    </section>
+
+    <main class="container pb-16">
+        <div class="admissions-grid">
+            
+            <!-- Left Column: Process & Requirements -->
+            <div>
+                <h2 class="section-title">Admission Process</h2>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Submit Application</h4>
+                            <p>Fill out the online application form with your personal details and academic history.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Document Verification</h4>
+                            <p>Upload scanned copies of required documents for verification by the admissions office.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Entrance Test / Interview</h4>
+                            <p>Appear for the online entrance test or personal interview depending on the course applied for.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Fee Payment</h4>
+                            <p>Upon selection, complete the admission by paying the first semester fees.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-dark);">General Requirements</h3>
+                <div class="requirements-box">
+                    <ul>
+                        <li>Minimum 60% aggregate in required subjects (10+2/Graduation)</li>
+                        <li>Valid government-issued ID proof</li>
+                        <li>Recent passport size photographs (4 copies)</li>
+                        <li>Migration/Transfer Certificate from previous institution</li>
+                        <li>Character Certificate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Application Form -->
+            <div>
+                <div class="apply-wrapper">
+                    <h3>Apply Now</h3>
+                    
+                    <!-- Alert for success message (hidden by default) -->
+                    <div id="formSuccess" style="display: none; background-color: #dcfce7; color: #166534; padding: 1rem; border-radius: 4px; border-left: 4px solid #16a34a; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-circle-check"></i> Application submitted successfully! We will contact you soon.
+                    </div>
+
+                    <form id="admissionForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="John">
+                                <div class="error-message">First name is required</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Doe">
+                                <div class="error-message">Last name is required</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="john.doe@example.com">
+                                <div class="error-message">Please enter a valid email</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+                                <div class="error-message">Please enter a valid phone number</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Select Course *</label>
+                            <select id="course" name="course">
+                                <option value="">-- Select a Course --</option>
+                                <optgroup label="School of Engineering">
+                                    <option value="btech_mech">B.Tech Mechanical Engineering</option>
+                                    <option value="btech_ece">B.Tech Electronics & Communication</option>
+                                    <option value="btech_civil">B.Tech Civil Engineering</option>
+                                </optgroup>
+                                <optgroup label="School of Computer Science">
+                                    <option value="btech_cse">B.Tech Computer Science & Engg.</option>
+                                    <option value="btech_ai">B.Tech Artificial Intelligence</option>
+                                    <option value="mtech_ds">M.Tech Data Science</option>
+                                </optgroup>
+                                <optgroup label="School of Management">
+                                    <option value="mba">Master of Business Administration</option>
+                                    <option value="bba">Bachelor of Business Admin.</option>
+                                </optgroup>
+                            </select>
+                            <div class="error-message">Please select a course</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastSchool">Last School/College Attended *</label>
+                            <input type="text" id="lastSchool" name="lastSchool">
+                            <div class="error-message">This field is required</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="percentage">Percentage/CGPA in Last Qualifying Exam *</label>
+                            <input type="text" id="percentage" name="percentage" placeholder="e.g., 85% or 8.5 CGPA">
+                            <div class="error-message">Please enter your score</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-area" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-graduation-cap logo-icon" style="color: var(--text-white);"></i>
+                        <div class="logo-text">
+                            <h1 style="color: var(--text-white);">ABC College</h1>
+                            <span style="color: #cbd5e1;">of Technology</span>
+                        </div>
+                    </div>
+                    <p>Empowering the next generation of engineers, leaders, and innovators through world-class education and research opportunities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Campus Map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 University Avenue,<br>Tech City, TC 10010</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (555) 123-4567<br>+1 (555) 987-6543</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@abccollege.edu<br>admissions@abccollege.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC College of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+    <script>
+        // Form Validation specifically for this page
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('admissionForm');
+            if(form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    let isValid = true;
+                    
+                    // Simple validation rules
+                    const fields = ['firstName', 'lastName', 'email', 'phone', 'course', 'lastSchool', 'percentage'];
+                    
+                    fields.forEach(field => {
+                        const input = document.getElementById(field);
+                        const formGroup = input.parentElement;
+                        
+                        if(!input.value.trim()) {
+                            formGroup.classList.add('error');
+                            isValid = false;
+                        } else {
+                            formGroup.classList.remove('error');
+                            
+                            // Email specific validation
+                            if(field === 'email' && !/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(input.value)) {
+                                formGroup.classList.add('error');
+                                isValid = false;
+                            }
+                        }
+                    });
+                    
+                    if(isValid) {
+                        // Show success message
+                        document.getElementById('formSuccess').style.display = 'block';
+                        form.reset();
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            document.getElementById('formSuccess').style.display = 'none';
+                        }, 5000);
+                    }
+                });
+                
+                // Remove error class on input
+                form.querySelectorAll('input, select').forEach(input => {
+                    input.addEventListener('input', function() {
+                        this.parentElement.classList.remove('error');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | ABC College of Technology</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0, 33, 113, 0.8), rgba(0, 33, 113, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-white);
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header h1 {
+            color: var(--text-white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Departments & Courses */
+        .department-section {
+            margin-bottom: 5rem;
+            padding-top: 2rem;
+            scroll-margin-top: 100px; /* For smooth scrolling header offset */
+        }
+        
+        .department-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .department-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        .department-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .course-card {
+            background-color: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .course-img {
+            height: 200px;
+            background-color: #cbd5e1;
+            position: relative;
+        }
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .course-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .course-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .course-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+        .course-desc {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        .course-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+        }
+        .meta-item i {
+            color: var(--primary-color);
+        }
+        .course-action {
+            text-align: center;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> info@abccollege.edu</a>
+                <a href="#"><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</a>
+            </div>
+            <div>
+                <span>Admissions Open for 2026!</span>
+                <span class="top-bar-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>ABC College</h1>
+                        <span>of Technology</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="courses.html" class="nav-link">Courses <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="courses.html#engineering">Engineering</a></li>
+                            <li><a href="courses.html#computer-science">Computer Science</a></li>
+                            <li><a href="courses.html#business">Business & Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Programs</h1>
+            <p>Explore our diverse range of undergraduate and postgraduate courses designed to build future-ready careers.</p>
+        </div>
+    </section>
+
+    <main class="container pb-16">
+        
+        <!-- Department: Engineering -->
+        <section id="engineering" class="department-section">
+            <div class="department-header">
+                <i class="fa-solid fa-gears department-icon"></i>
+                <h2 class="department-title">School of Engineering</h2>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mechanical Engineering">
+                        <span class="course-tag">B.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Mechanical Engineering</h3>
+                        <p class="course-desc">A comprehensive program covering thermodynamics, fluid mechanics, design of machine elements, and modern manufacturing processes.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 4 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 with PCM</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Electronics Engineering">
+                        <span class="course-tag">B.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Electronics & Communication</h3>
+                        <p class="course-desc">Dive into the world of microprocessors, embedded systems, VLSI design, and advanced communication networks.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 4 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 with PCM</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1498084393753-b411b2d26f34?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Civil Engineering">
+                        <span class="course-tag">B.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Civil Engineering</h3>
+                        <p class="course-desc">Focuses on structural engineering, environmental engineering, smart city development, and modern construction techniques.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 4 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 with PCM</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department: Computer Science -->
+        <section id="computer-science" class="department-section">
+            <div class="department-header">
+                <i class="fa-solid fa-laptop-code department-icon"></i>
+                <h2 class="department-title">School of Computer Science</h2>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Computer Science">
+                        <span class="course-tag">B.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Computer Science & Engineering</h3>
+                        <p class="course-desc">Core computer science covering algorithms, data structures, full-stack web development, and database systems.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 4 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 with PCM</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1620712948343-0056ce665266?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Artificial Intelligence">
+                        <span class="course-tag">B.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Artificial Intelligence & ML</h3>
+                        <p class="course-desc">Specialized program focusing on deep learning, neural networks, natural language processing, and computer vision.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 4 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 with PCM</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbd2415?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Data Science">
+                        <span class="course-tag">M.Tech</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Data Science & Analytics</h3>
+                        <p class="course-desc">Postgraduate program focusing on big data technologies, statistical modeling, and data-driven decision making.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 2 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> B.Tech / BE</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department: Business -->
+        <section id="business" class="department-section" style="margin-bottom: 0;">
+            <div class="department-header">
+                <i class="fa-solid fa-chart-line department-icon"></i>
+                <h2 class="department-title">School of Management</h2>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="MBA">
+                        <span class="course-tag">MBA</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Master of Business Administration</h3>
+                        <p class="course-desc">Transformative leadership program with specializations in Finance, Marketing, HR, and Operations Management.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 2 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> Any Graduation</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="BBA">
+                        <span class="course-tag">BBA</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Bachelor of Business Admin.</h3>
+                        <p class="course-desc">Undergraduate program laying the foundation in business principles, entrepreneurship, and organizational behavior.</p>
+                        <div class="course-meta">
+                            <div class="meta-item"><i class="fa-regular fa-clock"></i> 3 Years</div>
+                            <div class="meta-item"><i class="fa-solid fa-clipboard-check"></i> 10+2 Any Stream</div>
+                        </div>
+                        <div class="course-action">
+                            <a href="admissions.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-area" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-graduation-cap logo-icon" style="color: var(--text-white);"></i>
+                        <div class="logo-text">
+                            <h1 style="color: var(--text-white);">ABC College</h1>
+                            <span style="color: #cbd5e1;">of Technology</span>
+                        </div>
+                    </div>
+                    <p>Empowering the next generation of engineers, leaders, and innovators through world-class education and research opportunities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Campus Map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 University Avenue,<br>Tech City, TC 10010</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (555) 123-4567<br>+1 (555) 987-6543</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@abccollege.edu<br>admissions@abccollege.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC College of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+    <script>
+        // Smooth scrolling for anchor links to handle sticky header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    // Just scroll to element, CSS scroll-margin-top takes care of the header offset
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

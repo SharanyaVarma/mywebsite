@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ABC College of Technology</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0, 33, 113, 0.8), rgba(0, 33, 113, 0.8)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-white);
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header h1 {
+            color: var(--text-white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* History Section */
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .history-img img {
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Vision & Mission */
+        .vm-section {
+            background-color: var(--bg-white);
+            margin: 4rem 0;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .vm-card {
+            background-color: var(--bg-main);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        .vm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .vm-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        .vm-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Principal Message */
+        .principal-msg {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            background-color: var(--primary-color);
+            color: var(--text-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .principal-inner {
+            display: flex;
+        }
+        .principal-img {
+            flex: 0 0 350px;
+        }
+        .principal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .principal-content {
+            padding: 3rem;
+            flex: 1;
+        }
+        .principal-content h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .principal-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+        .principal-name {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        .principal-title {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 992px) {
+            .history-content {
+                grid-template-columns: 1fr;
+            }
+            .principal-inner {
+                flex-direction: column;
+            }
+            .principal-img {
+                height: 400px;
+                flex: auto;
+            }
+        }
+        @media (max-width: 768px) {
+            .vm-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> info@abccollege.edu</a>
+                <a href="#"><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</a>
+            </div>
+            <div>
+                <span>Admissions Open for 2026!</span>
+                <span class="top-bar-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>ABC College</h1>
+                        <span>of Technology</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="courses.html" class="nav-link">Courses <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="courses.html#engineering">Engineering</a></li>
+                            <li><a href="courses.html#computer-science">Computer Science</a></li>
+                            <li><a href="courses.html#business">Business & Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>A legacy of excellence in education and innovation since 1995.</p>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <main>
+        <section class="container mb-8">
+            <div class="history-content">
+                <div class="history-text">
+                    <h2 class="section-title">Our History</h2>
+                    <p class="mb-4">Founded in 1995 with a small cohort of 100 students, ABC College of Technology has grown into a premier institution of higher learning. Over the past decades, we have consistently ranked among the top technical colleges in the country, recognized for our rigorous academic standards and commitment to student success.</p>
+                    <p class="mb-4">From our humble beginnings with just two departments, we have expanded to offer over 50 undergraduate and postgraduate programs across various disciplines including Engineering, Computer Science, and Business Management.</p>
+                    <p>Our expansive 50-acre campus is a testament to our growth, equipped with cutting-edge laboratories, modern classrooms, and comprehensive recreational facilities that support a vibrant campus life.</p>
+                </div>
+                <div class="history-img">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="College Building">
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission Section -->
+        <section class="vm-section">
+            <div class="container">
+                <h2 class="section-title text-center" style="display: block; width: max-content; margin: 0 auto 3rem;">Vision & Mission</h2>
+                <div class="vm-grid">
+                    <div class="vm-card">
+                        <i class="fa-solid fa-eye vm-icon"></i>
+                        <h3>Our Vision</h3>
+                        <p>To be a globally recognized center of excellence in technological education and research, nurturing innovative leaders who will shape the future and contribute positively to society.</p>
+                    </div>
+                    <div class="vm-card">
+                        <i class="fa-solid fa-bullseye vm-icon"></i>
+                        <h3>Our Mission</h3>
+                        <p>We are committed to providing value-based education, fostering a culture of research and innovation, and establishing strong industry partnerships to produce highly skilled and socially responsible professionals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Principal's Message -->
+        <section class="container pb-16">
+            <h2 class="section-title text-center" style="display: block; width: max-content; margin: 0 auto 3rem;">Message From The Principal</h2>
+            
+            <div class="principal-msg">
+                <div class="principal-inner">
+                    <div class="principal-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Principal">
+                    </div>
+                    <div class="principal-content">
+                        <h3>Welcome to Excellence</h3>
+                        <p>"At ABC College of Technology, we believe that education spans beyond the confines of classrooms. Our goal is to empower minds, instill curiosity, and build a character that withstands the challenges of the modern professional world. We invite you to join our community of learners, innovators, and leaders."</p>
+                        <div>
+                            <div class="principal-name">Dr. Robert Smith</div>
+                            <div class="principal-title">Principal, ABC College of Technology</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-area" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-graduation-cap logo-icon" style="color: var(--text-white);"></i>
+                        <div class="logo-text">
+                            <h1 style="color: var(--text-white);">ABC College</h1>
+                            <span style="color: #cbd5e1;">of Technology</span>
+                        </div>
+                    </div>
+                    <p>Empowering the next generation of engineers, leaders, and innovators through world-class education and research opportunities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Campus Map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 University Avenue,<br>Tech City, TC 10010</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (555) 123-4567<br>+1 (555) 987-6543</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@abccollege.edu<br>admissions@abccollege.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC College of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Slider Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>

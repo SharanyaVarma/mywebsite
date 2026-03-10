@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty | ABC College of Technology</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0, 33, 113, 0.8), rgba(0, 33, 113, 0.8)), url('https://images.unsplash.com/photo-1577415124269-fc1140a69e91?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-white);
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-header h1 {
+            color: var(--text-white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Faculty Section */
+        .faculty-section {
+            margin-bottom: 4rem;
+        }
+        .dept-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        /* Faculty Grid Styles */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .faculty-card {
+            background-color: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: all var(--transition-normal);
+            border: 1px solid var(--border-color);
+        }
+        .faculty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .faculty-img {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background-color: #cbd5e1;
+        }
+        .faculty-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        .faculty-card:hover .faculty-img img {
+            transform: scale(1.05);
+        }
+        
+        .faculty-info {
+            padding: 1.5rem;
+            position: relative;
+        }
+        /* Overlapping detail wrapper */
+        .faculty-name-wrapper {
+            background-color: var(--bg-white);
+            width: 85%;
+            margin: -2.5rem auto 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
+        }
+        .faculty-info h3 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+        .faculty-title {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .faculty-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .faculty-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+        .faculty-social a {
+            color: var(--text-light);
+            transition: color var(--transition-fast);
+        }
+        .faculty-social a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> info@abccollege.edu</a>
+                <a href="#"><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</a>
+            </div>
+            <div>
+                <span>Admissions Open for 2026!</span>
+                <span class="top-bar-social">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>ABC College</h1>
+                        <span>of Technology</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="courses.html" class="nav-link">Courses <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="courses.html#engineering">Engineering</a></li>
+                            <li><a href="courses.html#computer-science">Computer Science</a></li>
+                            <li><a href="courses.html#business">Business & Management</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                    <li><a href="faculty.html" class="nav-link active">Faculty</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Esteemed Faculty</h1>
+            <p>Learn from industry experts, thought leaders, and distinguished educators.</p>
+        </div>
+    </section>
+
+    <main class="container pb-16">
+        
+        <!-- Engineering Faculty -->
+        <section class="faculty-section">
+            <h2 class="dept-title">School of Engineering</h2>
+            <div class="faculty-grid">
+                
+                <!-- Faculty 1 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dr. James Wilson">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Dr. James Wilson</h3>
+                            <div class="faculty-title">HOD - Mechanical</div>
+                        </div>
+                        <p class="faculty-desc">Ph.D. in Thermodynamics with 15 years of industry and academic experience.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-solid fa-book-open"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 2 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dr. Sarah Jenkins">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Dr. Sarah Jenkins</h3>
+                            <div class="faculty-title">Professor - Electronics</div>
+                        </div>
+                        <p class="faculty-desc">Expert in VLSI design and Embedded Systems. Holds 3 patents in sensor technology.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-solid fa-book-open"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 3 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Prof. Michael Chen">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Prof. Michael Chen</h3>
+                            <div class="faculty-title">Asst. Prof - Civil</div>
+                        </div>
+                        <p class="faculty-desc">Specializes in Structural Engineering and earthquake resistant building design.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-solid fa-book-open"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Computer Science Faculty -->
+        <section class="faculty-section">
+            <h2 class="dept-title">School of Computer Science</h2>
+            <div class="faculty-grid">
+                
+                <!-- Faculty 1 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dr. Emily Roberts">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Dr. Emily Roberts</h3>
+                            <div class="faculty-title">HOD - Computer Science</div>
+                        </div>
+                        <p class="faculty-desc">Ph.D. in Artificial Intelligence. Former Senior Researcher at TechGlobal Lab.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 2 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="David Miller">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Prof. David Miller</h3>
+                            <div class="faculty-title">Associate Professor</div>
+                        </div>
+                        <p class="faculty-desc">Specializes in Cyber Security, Cryptography, and Network Architecture.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 3 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dr. Lisa Wang">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Dr. Lisa Wang</h3>
+                            <div class="faculty-title">Professor - Data Science</div>
+                        </div>
+                        <p class="faculty-desc">Author of two leading textbooks on Big Data Analytics and Machine Learning.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#"><i class="fa-solid fa-book-open"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Business Faculty -->
+        <section class="faculty-section" style="margin-bottom: 0;">
+            <h2 class="dept-title">School of Management</h2>
+            <div class="faculty-grid">
+                
+                <!-- Faculty 1 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dr. Robert Green">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Dr. Robert Green</h3>
+                            <div class="faculty-title">Dean - Business</div>
+                        </div>
+                        <p class="faculty-desc">MBA from Harvard. 20+ years of corporate experience in strategic management.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty 2 -->
+                <div class="faculty-card">
+                    <div class="faculty-img">
+                        <img src="https://images.unsplash.com/photo-1598550874175-4d0ef43ce90d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Prof. Amanda Chase">
+                    </div>
+                    <div class="faculty-info">
+                        <div class="faculty-name-wrapper">
+                            <h3>Prof. Amanda Chase</h3>
+                            <div class="faculty-title">Professor - Finance</div>
+                        </div>
+                        <p class="faculty-desc">Ex-Investment Banker. Specializes in Corporate Finance and Portfolio Dynamics.</p>
+                        <div class="faculty-social">
+                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo-area" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-graduation-cap logo-icon" style="color: var(--text-white);"></i>
+                        <div class="logo-text">
+                            <h1 style="color: var(--text-white);">ABC College</h1>
+                            <span style="color: #cbd5e1;">of Technology</span>
+                        </div>
+                    </div>
+                    <p>Empowering the next generation of engineers, leaders, and innovators through world-class education and research opportunities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="faculty.html">Faculty</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni Network</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Campus Map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>123 University Avenue,<br>Tech City, TC 10010</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (555) 123-4567<br>+1 (555) 987-6543</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@abccollege.edu<br>admissions@abccollege.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC College of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
